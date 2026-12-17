@@ -90,3 +90,9 @@ o.rebind("SUPER + SHIFT + G", "Grok Bot", o.launch("gtk-launch grok-bot"))
 
 -- Toggle the active workspace between dwindle and scrolling layouts.
 o.bind("SUPER + D", "Toggle workspace dwindle/scrolling layout", "omarchy-hyprland-workspace-layout-toggle")
+
+-- Cycle tabs in the focused window group without the awkward Super+Alt+Tab chord.
+hl.unbind("SUPER + ALT + TAB")
+hl.unbind("SUPER + ALT + SHIFT + TAB")
+o.bind("SUPER + BRACKETRIGHT", "Next window in group", hl.dsp.group.next())
+o.bind("SUPER + BRACKETLEFT", "Previous window in group", hl.dsp.group.prev())
